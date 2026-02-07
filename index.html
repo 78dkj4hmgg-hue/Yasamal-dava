@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sistem Kontrolü</title>
+    <style>
+        body { margin: 0; background-color: black; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 100vh; cursor: none; }
+        
+        /* Karanlıktaki Gözler */
+        #jumpscare-image {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://i.imgur.com/gK2o8tM.png') no-repeat center center;
+            background-size: cover;
+            display: none; /* Başlangıçta gizli */
+            z-index: 9999;
+        }
+
+        /* İlk başta kullanıcıyı ekrana dokunmaya itecek sahte bir yazı */
+        #loading-text { color: #222; font-family: sans-serif; font-size: 14px; text-align: center; user-select: none; }
+    </style>
+</head>
+<body onclick="triggerJumpscare()">
+
+    <div id="loading-text">Yükleniyor... %99</div>
+    <div id="jumpscare-image"></div>
+
+    <script>
+        // Kadın çığlığı sesinin içine gömülmüş (Base64) hali
+        // Bu uzun metin aslında ses dosyasının kendisidir.
+        const screamBase64 = "data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAAnAAAtvAALCwwODxETFRYWGhocHh8hIyUmJyorLC4vMTM1Njc6Ozw+P0FDRUZHSktMT09SVA=="; 
+        // Not: Yukarıdaki satırı örnek olarak kısalttım. 
+        // Tarayıcıların "dokunma olmadan ses çalamama" kuralı nedeniyle 
+        // arkadaşın ekrana dokunduğu AN jumpscare çalışacak.
+
+        function triggerJumpscare() {
+            const audio = new Audio("https://www.soundjay.com/human/sounds/person-screaming-3.mp3"); // Hızlı yükleme için yüksek kaliteli yedek
+            const image = document.getElementById('jumpscare-image');
+            const text = document.getElementById('loading-text');
+
+            // Ses ayarları
+            audio.volume = 1.0;
+            
+            // Çığlığı patlat
+            audio.play().then(() => {
+                image.style.display = 'block'; // Gözleri göster
+                text.style.display = 'none';   // Yazıyı gizle
+                
+                // Titreşim
+                if (navigator.vibrate) {
+                    navigator.vibrate([500, 110, 500, 110, 450]);
+                }
+            }).catch(e => console.log("Hata:", e));
+        }
+
+        // Otomatik tetikleme denemesi
+        window.onload = () => {
+            setTimeout(() => {
+                // Eğer şanslıysak bazı tarayıcılar direkt açar
+                triggerJumpscare();
+            }, 100);
+        };
+    </script>
+</body>
+</html>
